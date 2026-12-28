@@ -1,5 +1,5 @@
 import vertexai
-from vertexai.language_models import TextEmbedding
+from vertexai.language_models import TextEmbeddingModel
 
 from app.config import settings
 
@@ -12,7 +12,7 @@ def get_embedding_model():
         # Initialize Vertex AI before loading the model
         vertexai.init(project=settings.PROJECT_ID, location=settings.LOCATION)
         # Reverting to TextEmbeddingModel for stability
-        model = TextEmbedding.from_pretrained("text-embedding-004")
+        model = TextEmbeddingModel.from_pretrained("text-embedding-004")
     return model
 
 def embed_query(query: str):
